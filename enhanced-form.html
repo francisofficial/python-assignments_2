@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Enhanced HTML5 Form Demo</title>
+  <style>
+    :root {
+      --bg: #0f172a;         /* slate-900 */
+      --panel: #111827;      /* gray-900 */
+      --muted: #94a3b8;      /* slate-400 */
+      --text: #e5e7eb;       /* gray-200 */
+      --accent: #22c55e;     /* green-500 */
+      --accent-2: #60a5fa;   /* blue-400 */
+      --danger: #ef4444;     /* red-500 */
+      --border: #1f2937;     /* gray-800 */
+      --focus: #93c5fd;      /* blue-300 */
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--text); background: radial-gradient(1200px 800px at 80% -10%, #1f2937 0, var(--bg) 50%);
+      line-height: 1.5; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+    }
+    header { border-bottom: 1px solid var(--border); background: linear-gradient(180deg, rgba(255,255,255,0.03), transparent); }
+    header .wrap { max-width: 1100px; margin: 0 auto; padding: 1.25rem; display: grid; gap: .75rem; grid-template-columns: 1fr auto; align-items: center; }
+    nav a { color: var(--muted); text-decoration: none; margin-right: 1rem; }
+    nav a:hover, nav a:focus { color: var(--text); text-decoration: underline; }
+
+    main { max-width: 1100px; margin: 0 auto; padding: 1.5rem; display: grid; gap: 2rem; grid-template-columns: 2fr 1fr; }
+    @media (max-width: 960px) { main { grid-template-columns: 1fr; } }
+
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+    .card > .hd { padding: 1rem 1.25rem; border-bottom: 1px solid var(--border); }
+    .card > .bd { padding: 1.25rem; }
+    .card h2, .card h3 { margin: 0; }
+
+    /* Form layout */
+    form { display: grid; gap: 1rem; }
+    fieldset { border: 1px solid var(--border); border-radius: 14px; padding: 1rem; }
+    legend { padding: 0 .5rem; color: var(--accent-2); font-weight: 700; }
+
+    .grid-2 { display: grid; gap: 1rem; grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .grid-3 { display: grid; gap: 1rem; grid-template-columns: repeat(3, minmax(0,1fr)); }
+    @media (max-width: 720px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+    label { display: inline-block; margin-bottom: .35rem; font-weight: 600; }
+    .req { color: var(--accent); font-weight: 700; }
+    input, select, textarea { width: 100%; padding: .7rem .8rem; border-radius: 12px; border: 1px solid var(--border); background: #0b1220; color: var(--text); }
+    input:focus, select:focus, textarea:focus { outline: 2px solid var(--focus); outline-offset: 2px; }
+    input::placeholder, textarea::placeholder { color: #6b7280; }
+
+    .help { color: var(--muted); font-size: .9rem; margin-top: .25rem; }
+    .row { display: grid; gap: .5rem; }
+    .inline { display: flex; align-items: center; gap: .5rem; }
+
+    .actions { display: flex; gap: .75rem; }
+    button {
+      appearance: none; border: 0; border-radius: 999px; padding: .85rem 1.25rem; font-weight: 700; cursor: pointer;
+    }
+    .btn-primary { background: linear-gradient(135deg, var(--accent-2), var(--accent)); color: #001018; }
+    .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
+
+    /* Validation feedback */
+    input:required:invalid, select:required:invalid, textarea:required:invalid { border-color: var(--danger); }
+    .note { background: #0b1220; border-left: 4px solid var(--accent-2); padding: .75rem .9rem; border-radius: 10px; }
+
+    table { width: 100%; border-collapse: collapse; }
+    caption { text-align: left; color: var(--muted); margin-bottom: .5rem; }
+    th, td { border: 1px solid var(--border); padding: .6rem .7rem; text-align: left; }
+    thead th { background: #101827; }
+    tbody tr:nth-child(odd) { background: rgba(255,255,255,0.02); }
+
+    figure { margin: 0; }
+    figcaption { color: var(--muted); font-size: .9rem; margin-top: .3rem; }
+
+    footer { border-top: 1px solid var(--border); color: var(--muted); }
+    footer .wrap { max-width: 1100px; margin: 0 auto; padding: 1rem 1.5rem; display: flex; gap: 1rem; justify-content: space-between; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <a href="#content" class="note" style="position:absolute;left:-999px;top:auto;width:1px;height:1px;overflow:hidden;">Skip to content</a>
+
+  <header role="banner">
+    <div class="wrap">
+      <div>
+        <h1 style="margin:0">Community Workshop Registration</h1>
+        <p class="help" style="margin:0">An accessible, validated HTML5 form with semantic layout, lists, a data table, and media.</p>
+      </div>
+      <nav aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#media">Media</a>
+        <a href="#register">Register</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" role="main">
+    <article class="card" id="about">
+      <div class="hd"><h2>About the Workshop</h2></div>
+      <div class="bd">
+        <section class="grid-2">
+          <div>
+            <p>Join our hands-on workshop and learn modern skills in a friendly, inclusive space. Here’s what to expect:</p>
+            <ul>
+              <li>Small group sessions with expert mentors</li>
+              <li>Real projects and portfolio feedback</li>
+              <li>Snacks, Wi‑Fi, and charging stations provided</li>
+            </ul>
+            <p>What you should bring:</p>
+            <ol>
+              <li>Your laptop and charger</li>
+              <li>Optional: a project idea or dataset</li>
+              <li>Curiosity and a growth mindset</li>
+            </ol>
+            <div class="note" role="note" aria-live="polite">Tip: Fields marked with <span class="req" aria-label="required">*</span> are required. Built‑in HTML5 validation will guide you if something’s missing.</div>
+          </div>
+          <aside aria-labelledby="quick-facts">
+            <h3 id="quick-facts">Quick Facts</h3>
+            <table>
+              <caption>Event snapshot</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Item</th>
+                  <th scope="col">Details</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Date</th>
+                  <td>2025-10-12</td>
+                </tr>
+                <tr>
+                  <th scope="row">Time</th>
+                  <td>09:00–16:30</td>
+                </tr>
+                <tr>
+                  <th scope="row">Venue</th>
+                  <td>Innovation Hub, Hall B</td>
+                </tr>
+                <tr>
+                  <th scope="row">Capacity</th>
+                  <td>60 participants</td>
+                </tr>
+              </tbody>
+            </table>
+          </aside>
+        </section>
+      </div>
+    </article>
+
+    <section class="card" id="pricing" aria-labelledby="pricing-h">
+      <div class="hd"><h2 id="pricing-h">Pricing Tiers</h2></div>
+      <div class="bd">
+        <table>
+          <caption>Choose the tier that fits your needs</caption>
+          <thead>
+            <tr>
+              <th scope="col">Tier</th>
+              <th scope="col">What's included</th>
+              <th scope="col">Price</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Student</th>
+              <td>
+                <ul>
+                  <li>All sessions</li>
+                  <li>Certificate</li>
+                </ul>
+              </td>
+              <td>$29</td>
+            </tr>
+            <tr>
+              <th scope="row">Standard</th>
+              <td>
+                <ul>
+                  <li>All sessions</li>
+                  <li>Certificate + resources</li>
+                </ul>
+              </td>
+              <td>$59</td>
+            </tr>
+            <tr>
+              <th scope="row">Pro</th>
+              <td>
+                <ul>
+                  <li>All sessions</li>
+                  <li>Certificate + resources</li>
+                  <li>1:1 mentor review</li>
+                </ul>
+              </td>
+              <td>$99</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" id="media" aria-labelledby="media-h">
+      <div class="hd"><h2 id="media-h">Media Preview</h2></div>
+      <div class="bd grid-2">
+        <figure>
+          <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=1200&auto=format&fit=crop" alt="People collaborating around laptops in a workshop" width="100%" />
+          <figcaption>Hands-on collaboration during previous cohorts.</figcaption>
+        </figure>
+        <figure>
+          <video controls preload="metadata" style="width:100%; border-radius: 12px; border:1px solid var(--border)">
+            <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4" />
+            Sorry, your browser doesn't support embedded videos.
+          </video>
+          <figcaption>Short clip placeholder demonstrating embedded media.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="card" id="register" aria-labelledby="register-h">
+      <div class="hd"><h2 id="register-h">Register Now</h2></div>
+      <div class="bd">
+        <form action="#" method="post" autocomplete="on" aria-describedby="form-help">
+          <p id="form-help" class="help">Your information is kept private and used only for event logistics.</p>
+
+          <!-- Administrative readonly field -->
+          <div class="row">
+            <label for="memberId">Registration ID</label>
+            <input id="memberId" name="memberId" type="text" value="REG-2025-0001" readonly aria-readonly="true" />
+            <div class="help">This ID is generated for you and cannot be edited.</div>
+          </div>
+
+          <fieldset>
+            <legend>Personal Details</legend>
+            <div class="grid-2">
+              <div class="row">
+                <label for="firstName">First name <span class="req" aria-hidden="true">*</span></label>
+                <input id="firstName" name="firstName" type="text" placeholder="Ada" required autocomplete="given-name" />
+              </div>
+              <div class="row">
+                <label for="lastName">Last name <span class="req" aria-hidden="true">*</span></label>
+                <input id="lastName" name="lastName" type="text" placeholder="Lovelace" required autocomplete="family-name" />
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="row">
+                <label for="email">Email <span class="req" aria-hidden="true">*</span></label>
+                <input id="email" name="email" type="email" placeholder="you@example.com" required autocomplete="email" />
+              </div>
+              <div class="row">
+                <label for="tel">Phone <span class="req" aria-hidden="true">*</span></label>
+                <input id="tel" name="tel" type="tel" placeholder="+234 812 345 6789" required autocomplete="tel" pattern="^\+?[0-9\s\-]{7,}$" title="Use digits, spaces, dashes, optional leading +" />
+              </div>
+            </div>
+            <div class="grid-3">
+              <div class="row">
+                <label for="city">City</label>
+                <input list="city-list" id="city" name="city" placeholder="Start typing…" autocomplete="address-level2" />
+                <datalist id="city-list">
+                  <option value="Lagos"></option>
+                  <option value="Abuja"></option>
+                  <option value="Port Harcourt"></option>
+                  <option value="Ibadan"></option>
+                </datalist>
+              </div>
+              <div class="row">
+                <label for="postal">Postal code</label>
+                <input id="postal" name="postal" inputmode="numeric" pattern="[0-9]{5}" title="Five digits" placeholder="100001" autocomplete="postal-code" />
+              </div>
+              <div class="row">
+                <label for="country">Country <span class="req" aria-hidden="true">*</span></label>
+                <select id="country" name="country" required autocomplete="country-name">
+                  <option value="" selected disabled>Choose a country…</option>
+                  <option>Nigeria</option>
+                  <option>Ghana</option>
+                  <option>Kenya</option>
+                  <option>United Kingdom</option>
+                </select>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Workshop Preferences</legend>
+            <div class="grid-3">
+              <div class="row">
+                <label for="tier">Pricing tier <span class="req" aria-hidden="true">*</span></label>
+                <select id="tier" name="tier" required>
+                  <option value="" disabled selected>Select a tier…</option>
+                  <option value="student">Student</option>
+                  <option value="standard">Standard</option>
+                  <option value="pro">Pro</option>
+                </select>
+              </div>
+              <div class="row">
+                <label for="topic">Focus area</label>
+                <input id="topic" name="topic" type="text" placeholder="e.g., Web Accessibility" />
+              </div>
+              <div class="row">
+                <label for="color">Favorite color</label>
+                <input id="color" name="color" type="color" value="#22c55e" />
+              </div>
+            </div>
+
+            <div class="grid-3">
+              <div class="row">
+                <label for="date">Preferred date <span class="req" aria-hidden="true">*</span></label>
+                <input id="date" name="date" type="date" required />
+              </div>
+              <div class="row">
+                <label for="time">Preferred time</label>
+                <input id="time" name="time" type="time" />
+              </div>
+              <div class="row">
+                <label for="attendees">Attendees</label>
+                <input id="attendees" name="attendees" type="number" min="1" max="10" step="1" value="1" />
+              </div>
+            </div>
+
+            <div class="row">
+              <label for="website">Portfolio URL</label>
+              <input id="website" name="website" type="url" placeholder="https://example.com" pattern="https?://.*" title="Enter a valid URL starting with http:// or https://" />
+            </div>
+
+            <div class="row">
+              <label for="experience">Experience level</label>
+              <div class="inline" aria-describedby="exp-out">
+                <input id="experience" name="experience" type="range" min="0" max="10" value="3" oninput="exp.value = this.value" />
+                <output id="exp" name="exp">3</output>
+              </div>
+              <div id="exp-out" class="help">0 = Beginner, 10 = Expert</div>
+            </div>
+
+            <div class="row">
+              <span id="format-lab" class="help">Choose your session format:</span>
+              <div class="inline" role="group" aria-labelledby="format-lab">
+                <label class="inline"><input type="radio" name="format" value="in-person" required /> In‑person</label>
+                <label class="inline"><input type="radio" name="format" value="virtual" /> Virtual</label>
+              </div>
+            </div>
+
+            <div class="row">
+              <label for="skills">Select your skills</label>
+              <div class="grid-3" id="skills">
+                <label class="inline"><input type="checkbox" name="skills" value="html" /> HTML</label>
+                <label class="inline"><input type="checkbox" name="skills" value="css" /> CSS</label>
+                <label class="inline"><input type="checkbox" name="skills" value="js" /> JavaScript</label>
+                <label class="inline"><input type="checkbox" name="skills" value="accessibility" /> Accessibility</label>
+                <label class="inline"><input type="checkbox" name="skills" value="git" /> Git</label>
+                <label class="inline"><input type="checkbox" name="skills" value="uiux" /> UI/UX</label>
+              </div>
+            </div>
+
+            <div class="row">
+              <label for="resume">Upload résumé (PDF)</label>
+              <input id="resume" name="resume" type="file" accept="application/pdf" />
+              <div class="help">Accepted format: .pdf (max 5MB — not enforced client‑side)</div>
+            </div>
+
+            <div class="row">
+              <label for="notes">Additional notes</label>
+              <textarea id="notes" name="notes" rows="4" placeholder="Tell us anything else we should know…"></textarea>
+            </div>
+
+            <div class="row">
+              <label for="password">Create a password <span class="req" aria-hidden="true">*</span></label>
+              <input id="password" name="password" type="password" required autocomplete="new-password" minlength="8" pattern="^(?=.*[A-Za-z])(?=.*\d).{8,}$" title="At least 8 characters, including a letter and a number" />
+            </div>
+
+            <div class="row">
+              <label class="inline">
+                <input id="tos" type="checkbox" name="tos" required /> I agree to the <a href="#" onclick="alert('Pretend terms open'); return false;">terms of service</a>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="actions">
+            <button type="submit" class="btn-primary">Submit Registration</button>
+            <button type="reset" class="btn-ghost">Clear</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer role="contentinfo">
+    <div class="wrap">
+      <p>&copy; 2025 Community Workshop. Built with semantic HTML, accessible patterns, and native validation.</p>
+      <p>
+        <small>Form version: <time datetime="2025-09-01">2025‑09‑01</time></small>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
